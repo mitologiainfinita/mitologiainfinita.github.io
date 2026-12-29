@@ -1,6 +1,6 @@
 // Historia real: cómo llegaron los mitos hasta nosotros. Misma forma que los relatos.
 export const historias = [
-{ id:'troya', c:'griega', titulo:'Encontró Troya y la rompió', img:'troya', tinta:true, alt:'Dos guerreros griegos se enfrentan con lanza y escudo', pie:'Un duelo de la guerra de Troya. John Flaxman, 1793.', video:'bL4hhfgmr68',
+{ id:'troya', c:'griega', titulo:'Encontró Troya y la rompió', img:'troya', tinta:true, alt:'Dos guerreros griegos se enfrentan con lanza y escudo', pie:'Un duelo de la guerra de Troya. John Flaxman, 1793.',
   gancho:'Un millonario fue a buscar la ciudad de la Ilíada con el libro en la mano.',
   texto:['En el siglo XIX, casi todos los expertos creían que Troya era un invento de Homero. Heinrich Schliemann, un comerciante alemán que se había hecho rico, creía que no. Leyó la *Ilíada* como quien lee un mapa y llegó a una colina de Turquía llamada Hisarlik.',
   'No fue el primero en pensarlo. Frank Calvert, un inglés que vivía en la zona y era dueño de parte del terreno, ya había empezado a cavar ahí. Fue él quien lo convenció. Schliemann casi no lo mencionó después.',

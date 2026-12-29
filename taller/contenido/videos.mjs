@@ -3,7 +3,7 @@
 export const canal = { youtube:'https://www.youtube.com/@mitologiainfinitaar', facebook:'https://www.facebook.com/profile.php?id=61583544827387' };
 export const estreno = { id:'Ru4OefCzshc', fecha:'2026-12-30', dia:'30 de diciembre' };
 export const largos = [
-{id:'Ru4OefCzshc',tema:'Perséfone',t:'La reina que decidía quién volvía de la muerte',c:'griega',img:'persefone',estreno:true},
+{id:'Ru4OefCzshc',tema:'Perséfone',t:'La reina que decidía quién volvía de la muerte',c:'griega',img:'m-persefone',moneda:true,estreno:true},
 {id:'FjvapnPfrAs',tema:'Freyja',t:'Pasó cuatro noches con cuatro enanos por un collar',c:'nordica',dur:'23:01',img:'freyja'},
 {id:'J01R7OBv2Fg',tema:'Odín y la Cacería Salvaje',t:'El jinete que nadie quería cruzarse en invierno',c:'nordica',dur:'11:32',img:'r-jinete'},
 {id:'CODvmy8CoPI',tema:'Orfeo e Izanagi',t:'Dos hombres descendieron al inframundo por amor',c:'griega',c2:'japonesa',dur:'7:23',img:'izanagi',tinta:true},
