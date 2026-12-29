@@ -431,3 +431,8 @@ main:focus{outline:0}
 @media (min-width:960px){.pie-g{grid-template-columns:minmax(0,420px) minmax(0,1fr) auto;align-items:center;gap:56px}}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* cómo instalar el juego */
+.instala{background:var(--ocre);color:var(--brea);padding:clamp(44px,6vw,80px) 0} .instala h2{font-size:clamp(2.6rem,7vw,5rem);line-height:.92;margin-bottom:24px}
+.instala ol{list-style:decimal;margin:0;padding-left:1.4em;display:grid;gap:14px;max-width:38em;font-size:1.2rem} .instala ol+p{margin-top:1.4em;font-weight:700}
+.instala .tabla{background:var(--brea);color:var(--cal)} .instala .tabla:focus-visible{outline-color:var(--cal)}
