@@ -8,7 +8,7 @@ const liso = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,
 // ---------- cambiar de sección
 const vistas = Object.fromEntries($$('.vista').map((v) => [v.dataset.v, v]));
 const alturas = {};
-let actual = 'inicio', porClic = false;
+let actual = 'inicio', porClic = false, destino = '';
 const panel = $('#panel'), abrir = $('.abrir');
 function menu(si) { panel.hidden = !si; abrir.setAttribute('aria-expanded', si); abrir.textContent = si ? 'Cerrar' : 'Menú'; document.documentElement.style.overflow = si ? 'hidden' : ''; }
 abrir.addEventListener('click', () => menu(panel.hidden));
@@ -25,12 +25,13 @@ function ir(v, inicio) {
   if (inicio) return;
   window.scrollTo(0, porClic ? 0 : alturas[v] || 0);
   if (porClic && cambia) $('#contenido').focus({ preventScroll: true });
+  if (destino) { const d = document.getElementById(destino); destino = ''; if (d) d.scrollIntoView(); }
   porClic = false;
 }
 document.addEventListener('click', (e) => {
   const a = e.target.closest('a[href^="#"]');
   if (!a) return;
-  porClic = true;
+  porClic = true; destino = a.dataset.ir || '';
   if (a.hash === location.hash || (a.hash === '#inicio' && !location.hash)) { e.preventDefault(); ir(a.hash.slice(1)); }
 });
 window.addEventListener('hashchange', () => ir(location.hash.slice(1) || 'inicio'));
@@ -81,7 +82,7 @@ $$('.nm').forEach((b) => b.addEventListener('click', () => {
   const i = $('#dg-i'); i.className = 'dg-i ' + (d.k || ''); i.style.background = d.f || '';
   i.innerHTML = d.img ? `<img src="img/${d.img}.webp" alt="" width="${d.m[0]}" height="${d.m[1]}"${d.o ? ` style="object-position:${d.o}"` : ''}>` : '';
   $('#dg-c').textContent = MI.culturas[d.c] + ', ' + d.t; $('#dg-n').textContent = d.n; $('#dg-p').innerHTML = md(d.p);
-  $('#dg-a').innerHTML = (d.v ? `<a class="tabla" href="https://www.youtube.com/watch?v=${d.v}" target="_blank" rel="noopener">Ver el video</a>` : '') + `<a class="tabla" href="#${d.c}">Mitología ${MI.culturas[d.c].toLowerCase()}</a>`;
+  $('#dg-a').innerHTML = `<a class="tabla" href="#${d.c}">Mitología ${MI.culturas[d.c].toLowerCase()}</a>`;
   dg.showModal(); dg.scrollTop = 0;
 }));
 $('.dg-x').addEventListener('click', () => dg.close());

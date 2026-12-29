@@ -97,8 +97,7 @@ window.MI = {
     909
    ],
    "k": "lam",
-   "o": "50% 100%",
-   "v": "FjvapnPfrAs"
+   "o": "50% 100%"
   },
   {
    "n": "Loki",
@@ -203,8 +202,7 @@ window.MI = {
     662,
     627
    ],
-   "k": "fig",
-   "v": "Ru4OefCzshc"
+   "k": "fig"
   },
   {
    "n": "Atenea",
@@ -217,8 +215,7 @@ window.MI = {
     1100
    ],
    "k": "fig",
-   "f": "#E0A526",
-   "v": "bgwgpTtCMLE"
+   "f": "#E0A526"
   },
   {
    "n": "Hades",
@@ -242,8 +239,7 @@ window.MI = {
     622,
     704
    ],
-   "k": "fig",
-   "v": "qIh6rC25ozg"
+   "k": "fig"
   },
   {
    "n": "Heracles",
@@ -255,8 +251,7 @@ window.MI = {
     637,
     663
    ],
-   "k": "fig",
-   "v": "dizl-b-Hu-U"
+   "k": "fig"
   },
   {
    "n": "Medusa",
@@ -269,8 +264,7 @@ window.MI = {
     1027
    ],
    "k": "lam",
-   "o": "50% 6%",
-   "v": "XCTp17nUomU"
+   "o": "50% 6%"
   },
   {
    "n": "Caronte",
@@ -282,8 +276,7 @@ window.MI = {
     689,
     974
    ],
-   "k": "lam",
-   "v": "zyZE5rWwiyo"
+   "k": "lam"
   },
   {
    "n": "Quimera",
@@ -295,8 +288,7 @@ window.MI = {
     700,
     1050
    ],
-   "k": "lam",
-   "v": "WIFdd6ytQpo"
+   "k": "lam"
   },
   {
    "n": "Pandora",
@@ -346,8 +338,7 @@ window.MI = {
     1112
    ],
    "k": "fig",
-   "f": "#E0A526",
-   "v": "tv6TpqJ9BVA"
+   "f": "#E0A526"
   },
   {
    "n": "Osiris",
@@ -415,8 +406,7 @@ window.MI = {
    "c": "egipcia",
    "t": "dios",
    "p": "Mató a su hermano Osiris. Pero sin él no saldría el sol: va en la proa de la barca de Ra y es quien le clava la lanza a Apofis cada noche.",
-   "m": null,
-   "v": "I9KbPKPzUpY"
+   "m": null
   },
   {
    "n": "Apofis",
@@ -785,8 +775,7 @@ window.MI = {
     1246
    ],
    "k": "tin",
-   "o": "50% 12%",
-   "v": "CODvmy8CoPI"
+   "o": "50% 12%"
   },
   {
    "n": "Uzume",

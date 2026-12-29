@@ -8,6 +8,7 @@ import { semana } from './contenido/semana.mjs';
 import { relatos } from './contenido/relatos.mjs';
 import { largos, cortos, series, canal, estreno } from './contenido/videos.mjs';
 import { palabras, marcas, cine, curiosidades } from './contenido/curiosidades.mjs';
+import { ruinas } from './contenido/ruinas.mjs';
 import { historias, linea } from './contenido/historias.mjs';
 import { arte, museo, fuentes, datos, met } from './contenido/creditos.mjs';
 
@@ -100,8 +101,10 @@ const lamina = (n, alt, pie, cls = '') => `<figure class="lamina ${cls}">${img(n
 // una casilla del índice de relatos o de historias
 const indice = (r, pre) => `<a class="ind c-${r.c}" href="#${pre}-${r.id}"><span class="in-t">${bloque(r.titulo, { max: 3, tope: 0.6 })}<span class="in-g">${esc(r.gancho)}</span><small>${nombreC(r.c)}</small></span>${imgR(r)}</a>`;
 
+// un lugar abandonado: foto antigua, nombre y qué pasó
+const ruina = (r, h = 'h2') => `<article class="ru c-${r.c}${r.alta ? ' alta' : ''}${r.chica ? ' chica' : ''}"><figure>${img('ruina-' + r.id, r.alt)}<figcaption>${md(r.f)}</figcaption></figure><div class="ru-t2"><p class="ru-n">${esc(r.n)}, ${esc(r.d)}</p><${h}>${bloque(r.t, { max: 3, tope: 0.8 })}</${h}>${r.p.map((x) => `<p>${md(x)}</p>`).join('')}<a class="mas" href="#${r.c}">${r.nota ? esc(r.nota) + '. Ver mitología ' + nombreC(r.c).toLowerCase() : 'Mitología ' + nombreC(r.c).toLowerCase()}</a></div></article>`;
+
 // ================= PORTADA
-const ordenMuro = ['HAJcaYyGLJ0', 'J01R7OBv2Fg', 'XCTp17nUomU', 'CODvmy8CoPI', 'tv6TpqJ9BVA', 'IjC9aE1cG1E', 'FjvapnPfrAs', 'NF-uGWNzqQo', 'zyZE5rWwiyo', 'bgwgpTtCMLE'];
 const vId = Object.fromEntries(largos.map((v) => [v.id, v]));
 const trueno = preguntas[0];
 
@@ -112,21 +115,16 @@ ${img('leigong', 'Lei Gong, dios chino del trueno', 'lei', true)}${img('isis', '
 </div></section>
 ${friso()}
 <section class="entrada"><div class="ancho">
-<p class="grande">Videos, relatos y rarezas de diez mitologías. Están Thor y Zeus, claro. También un dios chino con alas de murciélago y un monstruo mexica con una mano en la cola.</p>
-<p class="tablas">${tabla('#videos', 'Ver los videos')}${tabla('#mitologias', 'Elegir una mitología', 'cal')}${tabla('#historia', 'Leer la historia real', 'cal')}</p>
+<p class="grande">Historia, relatos y rarezas de diez mitologías. Están Thor y Zeus, claro. También un dios chino con alas de murciélago y un monstruo mexica con una mano en la cola.</p>
+<p class="tablas">${tabla('#mitologias', 'Elegir una mitología')}${tabla('#ruinas', 'Recorrer las ruinas', 'cal')}${tabla('#historia', 'Leer la historia real', 'cal')}</p>
 </div></section>
 
-<section class="estreno"><a class="est-lamina" href="#relato-granada">${img('persefone', 'Perséfone en el palacio de Hades rechaza una fruta')}</a>
-<div class="est-texto"><p class="est-fecha" data-estreno-largo>Se estrena el ${estreno.dia} en YouTube</p>
-<h2>${bloque(['Perséfone'])}</h2>
-<p class="grande">La reina que decidía quién volvía de la muerte. La historia completa: el rapto, la granada y una madre que dejó al mundo sin comida.</p>
-<p class="tablas">${tabla(yt(estreno.id), '<span data-estreno-boton>Ir al estreno</span>', '', true)}${tabla('#relato-granada', 'Leer el relato', 'cal')}</p></div></section>
+
+<section class="rui-p"><div class="ancho"><h2>${bloque(['Lugares donde', 'ya no vive nadie'])}</h2></div><div class="rui-g">${['palenque', 'delfos', 'file', 'kamakura', 'espiritu', 'mitla'].map((k) => ruinas.find((x) => x.id === k)).map((x) => `<a class="rp${x.alta ? ' alta' : ''}" href="#ruinas" data-ir="ruina-${x.id}">${img('ruina-' + x.id, x.alt)}<span><b>${esc(x.n)}</b>${esc(x.t)}</span></a>`).join('')}</div><div class="ancho"><a class="mas" href="#ruinas">Ver los ${ruinas.length} lugares</a></div></section>
 
 <section class="diez"><div class="ancho"><h2 class="frase">En el Yggdrasil cabían nueve mundos. Aquí hay diez.</h2></div>
 <div class="puertas">${culturas.map((c) => `<a class="puerta c-${c.id} p-${c.id}" href="#${c.id}"><span class="pn" style="--w:${mide(c.nombre).toFixed(2)}">${c.nombre}</span>${img(c.figura, '')}</a>`).join('')}</div></section>
 
-<section class="muro-c cal-f"><div class="ancho"><div class="cabeza"><h2>${bloque('Los videos', { max: 1 })}</h2><a class="mas" href="#videos">Ver todos</a></div>
-<div class="carteles">${ordenMuro.map((i) => cartel(vId[i])).join('\n')}</div></div></section>
 
 <section class="trueno"><div class="ancho"><h2>${bloque(['¿Quién hace', 'el trueno?'])}</h2></div>
 <div class="fila" role="group" aria-label="Dioses del trueno">${trueno.figuras.map(([f, n, c], i) => `<button type="button" class="tf tf-${f}" data-i="${i}" aria-pressed="${i === 0}">${img(f, '')}<span>${n}</span></button>`).join('')}</div>
@@ -148,8 +146,6 @@ ${friso()}
 <form class="rt-f" id="rt-f"><label for="rt-n">Tu nombre</label><span><input id="rt-n" name="n" maxlength="24" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Por ejemplo, Lucía"><button class="tabla" type="submit">Tallar</button></span></form></div>
 <p class="rt-runas" id="rt-runas" aria-hidden="true">ᛚᚢᛋᛁᛅ</p></div></section>
 
-<section class="series"><div class="ancho"><h2>${bloque(['Historias largas', 'en capítulos cortos'])}</h2></div>
-${series.map((s) => `<div class="serie c-${s.c}"><h3>${esc(s.nombre)}</h3><ol>${s.caps.map(([id, t]) => `<li><a href="${yt(id)}" ${fuera}><span>${esc(t)}</span></a></li>`).join('')}</ol></div>`).join('')}</section>
 
 <section class="juego-t"><div class="ancho jt-g"><div>${'<h2>' + bloque(['El juego'], { max: 1 }) + '</h2>'}<p class="grande">Desafío de los Dioses: mitos griegos con preguntas, cartas, objetos escondidos y 51 relatos. Ya se puede descargar para Android.</p><p class="tablas">${tabla(itch, 'Descargar el juego', '', true)}${tabla('#juego', 'Ver más', 'cal')}</p></div>${img('atenea', 'Atenea con una lechuza en la mano')}</div></section>
 `;
@@ -160,6 +156,7 @@ const vVideos = `
 <header class="cab cal-f"><div class="ancho"><h1>${bloque(['La filmoteca'])}</h1>
 <div class="filtros"><div class="fichas" role="group" aria-label="Filtrar por mitología"><button type="button" class="ficha" data-f="" aria-pressed="true">Todos</button>${[...usadas, 'japonesa'].map((c) => `<button type="button" class="ficha" data-f="${c}" aria-pressed="false">${nombreC(c)}</button>`).join('')}</div>
 <label class="busca"><span>Buscar</span><input type="search" id="v-busca" placeholder="Medusa, Odín, Troya…" autocomplete="off"></label></div></div></header>
+<section class="cal-f av-s"><div class="ancho"><a class="av-est" href="${yt(estreno.id)}" ${fuera}><span data-estreno-largo>Se estrena el ${estreno.dia} en YouTube</span><b>Perséfone</b><span class="oculto" data-estreno-boton>Ir al estreno</span></a></div></section>
 <section class="cal-f abajo"><div class="ancho"><div class="carteles" id="v-lista">${largos.map(cartel).join('\n')}</div><p class="vacio" id="v-vacio" hidden>No hay videos con esa búsqueda.</p></div></section>
 <section class="series"><div class="ancho"><h2>${bloque(['En capítulos cortos'])}</h2></div>
 ${series.map((s) => `<div class="serie c-${s.c}"><h3>${esc(s.nombre)}</h3><ol>${s.caps.map(([id, t]) => `<li><a href="${yt(id)}" ${fuera}><span>${esc(t)}</span></a></li>`).join('')}</ol></div>`).join('')}</section>
@@ -170,12 +167,10 @@ ${series.map((s) => `<div class="serie c-${s.c}"><h3>${esc(s.nombre)}</h3><ol>${
 const vMitologias = `<div class="franjas"><h1 class="oculto">Diez mitologías</h1>${culturas.map((c) => `<a class="franja c-${c.id} p-${c.id}" href="#${c.id}"><span class="fn">${bloque([c.nombre])}</span><span class="fd">${esc(c.donde)}</span>${img(c.figura, '')}</a>`).join('')}</div>`;
 
 function vCultura(c, i) {
-  const suyos = dioses.filter((d) => d.c === c.id), vids = largos.filter((v) => v.c === c.id || v.c2 === c.id), cur = curiosidades.filter((x) => x.c === c.id && !x.lugar), r = relatos.find((x) => x.id === c.relato);
+  const suyos = dioses.filter((d) => d.c === c.id), cur = curiosidades.filter((x) => x.c === c.id && !x.lugar), r = relatos.find((x) => x.id === c.relato);
   const sig = culturas[(i + 1) % culturas.length];
   const pl = c.recorte || c.tinta ? 'libre' : '', repetidas = new Set([c.figura, c.lamina, r.img]);
   let lado = 0;
-  const otros = ['HAJcaYyGLJ0', 'XCTp17nUomU', 'tv6TpqJ9BVA', 'FjvapnPfrAs', 'CODvmy8CoPI', 'IjC9aE1cG1E'].map((k) => vId[k]);
-  const verTodos = (t) => `<a class="mas" href="#videos">${t}</a>`;
   return `
 <header class="cult-h c-${c.id} p-${c.id}"><h1>${bloque([c.nombre])}</h1>${img(c.figura, c.alt)}</header>
 ${friso()}
@@ -184,14 +179,14 @@ ${friso()}
 <section class="cult-d"><div class="ancho"><h2 class="oculto">Dioses y criaturas</h2><ul class="gente c-${c.id}">${suyos.map((d) => {
     const im = d.img && !repetidas.has(d.img) ? d.img : null;   // en su propia página no se repite una imagen
     if (im) lado++;
-    return `<li class="${im ? (lado % 2 ? '' : 'iz') : 'sola'}"><h3>${esc(d.n)}</h3>${im ? `<span class="ge ${LAMINAS.has(im) || (d.tinta && ancha(im, 1.2)) ? 'gl' : 'gf'}${d.tinta || d.losa ? ' gt' : ''}">${img(im, '')}</span>` : ''}<div class="gp"><p>${md(d.p)}</p>${d.v ? `<a class="mas" href="${yt(d.v)}" ${fuera}>Ver el video</a>` : ''}</div></li>`;
+    return `<li class="${im ? (lado % 2 ? '' : 'iz') : 'sola'}"><h3>${esc(d.n)}</h3>${im ? `<span class="ge ${LAMINAS.has(im) || (d.tinta && ancha(im, 1.2)) ? 'gl' : 'gf'}${d.tinta || d.losa ? ' gt' : ''}">${img(im, '')}</span>` : ''}<div class="gp"><p>${md(d.p)}</p></div></li>`;
   }).join('')}</ul></div></section>
 <section class="cult-l c-${c.id}"><div class="ancho cl-g"><div><p class="datos"><b>Un lugar que puedes pisar</b></p><h2>${bloque(c.lugar, { max: 3, tope: 0.75 })}</h2><p class="grande">${md(c.lugarTexto)}</p></div>
 <div class="leer"><p class="datos"><b>Para seguir leyendo</b></p>${c.leer.map(([t, p]) => `<h3>${esc(t)}</h3><p>${md(p)}</p>`).join('')}</div></div></section>
 ${cur.length ? `<section class="cult-c c-${c.id}"><div class="ancho">${cur.map((x) => `<div><h3>${esc(x.t)}</h3><p>${md(x.p)}</p></div>`).join('')}</div></section>` : ''}
 <section class="cult-r c-${r.c}"><a href="#relato-${r.id}"><span class="cr-t"><small>Relato</small>${bloque(r.titulo, { max: 3, tope: 0.8 })}<span class="cr-g">${esc(r.gancho)}</span></span>${imgR(r)}</a></section>
 <div class="par">${[[relatos.find((x) => x.c === c.id && x.id !== c.relato), 'relato', 'Otro relato'], [historias.find((x) => x.c === c.id), 'historia', 'Historia real']].map(([x, p, t]) => `<a class="c-${c.id}" href="#${p}-${x.id}"><small>${t}</small><b>${esc(x.titulo)}</b><span>${esc(x.gancho)}</span></a>`).join('')}</div>
-<section class="cal-f arriba abajo"><div class="ancho">${vids.length > 4 ? `<div class="cabeza"><h2>${bloque(['En video'])}</h2></div><div class="carteles">${vids.slice(0, 10).map(cartel).join('\n')}</div>${vids.length > 10 ? verTodos('Ver todos los videos') : ''}` : vids.length ? `<div class="carteles junto n${vids.length}"><div class="jt"><h2>${bloque(['En video'])}</h2>${verTodos('Ver todos los videos')}</div>${vids.map(cartel).join('\n')}</div>` : `<div class="cabeza"><h2>${bloque(['Mientras tanto,', 'en el canal'])}</h2>${verTodos('Ver todos')}</div><div class="carteles seis">${otros.map(cartel).join('\n')}</div>`}</div></section>
+<div class="ru-l">${ruinas.filter((x) => x.c === c.id).map((x) => ruina(x).replace(/<a class="mas".*?<\/a>/, '')).join('')}</div>
 <a class="siguiente c-${sig.id} p-${sig.id}" href="#${sig.id}"><small>Sigue</small>${bloque([sig.nombre])}${img(sig.figura, '')}</a>`;
 }
 
@@ -216,9 +211,13 @@ function vRelato(r, i, lista = relatos, pre = 'relato') {
   const s = lista[(i + 1) % lista.length], min = Math.max(2, Math.round(r.texto.join(' ').split(' ').length / 130));
   return `<article class="relato c-${r.c}"><div class="ancho re-g${ancha(r.img, 2) ? ' fri' : ''}"><div class="re-i">${lamina(r.img, r.alt, r.pie, (r.tinta ? 'tin ' : '') + (r.figura || r.recorte || r.tinta ? 'libre' : ''))}</div>
 <div class="re-t"><p class="datos"><a href="#${r.c}">Mitología ${nombreC(r.c).toLowerCase()}</a>, ${pre === 'historia' ? 'historia real, ' : ''}${min} minutos</p><h1>${bloque(r.titulo, { max: 4, tope: 0.95 })}</h1>${r.texto.map((p) => `<p>${md(p)}</p>`).join('')}
-<p class="re-f"><b>De dónde sale.</b> ${md(r.fuente)}</p>${r.video ? `<p class="tablas">${tabla(yt(r.video), 'Ver el video', '', true)}</p>` : ''}</div></div></article>
+<p class="re-f"><b>De dónde sale.</b> ${md(r.fuente)}</p></div></div></article>
 <a class="siguiente rs c-${s.c}" href="#${pre}-${s.id}"><small>${pre === 'historia' ? 'Otra historia real' : 'Otro relato'}</small>${bloque(s.titulo, { max: 2, tope: 0.4 })}</a>`;
 }
+
+// ================= RUINAS
+const vRuinas = `<header class="his-h"><div class="ancho"><h1>${bloque(['Lugares', 'abandonados'])}</h1><p class="grande">Aquí hubo reyes, oráculos y fiestas de miles de personas. Las fotos son antiguas, de cuando casi nadie había limpiado las ruinas.</p></div></header>
+<div class="ru-l">${ruinas.map((r) => ruina(r).replace('<article ', `<article id="ruina-${r.id}" `)).join('')}</div>`;
 
 // ================= CURIOSIDADES
 const vCuriosidades = `<section class="curi"><div class="ancho"><h1>${bloque(['Cosas raras', 'pero ciertas'])}</h1><div class="cu-g">${curiosidades.map((x) => `<div><h2>${esc(x.t)}</h2>${x.img ? `<span class="cu-i">${img(x.img, '')}</span>` : ''}<p>${md(x.p)}</p><a class="mas" href="#${x.c}">${nombreC(x.c)}</a></div>`).join('')}</div></div></section>
@@ -247,14 +246,15 @@ const vJuego = `<section class="juego"><div class="ancho ju-g"><div><h1>${bloque
 <p class="tablas">${tabla(itch, 'Descargar el juego', '', true)}</p></div><div class="ju-c">${img('juego-menu', 'Menú del juego, con sus cinco modos', '', true)}${img('juego-cartas', 'Tablero de cartas con una pareja descubierta', '', true)}</div></div></section>
 <section class="modos"><h2 class="ancho">Cinco formas de jugar</h2>${modos.map(([c, t, p, im]) => `<div class="modo mo-${c}"><div class="ancho mo-g"><div><h3>${esc(t)}</h3><p>${esc(p)}</p></div><div class="mo-i">${im.map((n) => img(n, '')).join('')}</div></div></div>`).join('')}<div class="ancho mo-f"><div><h3>Un regalo por día</h3><p class="grande">Cada día te dan monedas y una carta distinta para el álbum. Son 50.</p><p class="grande">Mientras juegas vas desbloqueando relatos y personajes.</p></div>${img('juego-regalo', 'Cofre del regalo diario')}</div></section>
 <section class="instala"><div class="ancho"><h2>Cómo instalarlo</h2><ol><li>Desde tu celular, toca <b>Descargar el juego</b> y baja el archivo en itch.io. Si te ofrece apoyar con dinero, puedes seguir sin pagar.</li><li>Abre el archivo descargado. Android avisará que no viene de Google Play y te pedirá permiso para instalar apps de tu navegador. Acéptalo.</li><li>Toca <b>Instalar</b>. Después puedes volver a quitar ese permiso.</li></ol><p>Bájalo solo desde aquí. Si lo ves en otra web, no lo subimos nosotros.</p><p class="tablas">${tabla(itch, 'Descargar el juego', '', true)}</p></div></section>`;
-const vCreditos = `<section class="cred cal-f"><div class="ancho"><h1>${bloque(['Quién hizo qué'])}</h1><p class="grande">Las ilustraciones son obras reales, casi todas de hace más de cien años y libres de derechos. Las recortamos y les pusimos color de fondo. Las capturas del juego son de Desafío de los Dioses.</p>
+const vCreditos = `<section class="cred cal-f"><div class="ancho"><h1>${bloque(['Quién hizo qué'])}</h1><p class="grande">Las ilustraciones y las fotos de ruinas son reales, casi todas de hace más de cien años y libres de derechos. Las recortamos y les pusimos color de fondo. Las capturas del juego son de Desafío de los Dioses.</p>
 <dl>${arte.map(([a, t]) => `<div><dt>${esc(a)}</dt><dd>${md(t)}</dd></div>`).join('')}<div><dt>Museo Metropolitano, Nueva York</dt><dd>${museo.map(([t, id]) => `<a href="${met(id)}" ${fuera}>${esc(t)}</a>`).join('. ')}. Fotos de dominio público (CC0).</dd></div>
+<div><dt>Fotos de lugares abandonados</dt><dd>De libros antiguos digitalizados por el Proyecto Gutenberg y en dominio público en Estados Unidos: ${[...new Set(ruinas.map((x) => x.f))].map(md).join('. ')}. Las pasamos a blanco y negro y les recortamos los bordes.</dd></div>
 <div><dt>Letras y adornos</dt><dd>La letra de los títulos, la serpiente y la trenza se dibujaron para esta página, a partir de las runas y la talla en madera vikinga. El texto está en Piazzolla, de Juan Pablo del Peral.</dd></div>
 <div><dt>Las historias</dt><dd>${fuentes.map(md).join('. ')}.</dd></div>
 <div><dt>Los datos sueltos</dt><dd>Fechas, lugares y costumbres se pueden comprobar aquí: ${datos.map(([t, u]) => `<a href="${u}" ${fuera}>${esc(t)}</a>`).join('. ')}.</dd></div></dl></div></section>`;
 
 // ================= PÁGINA
-const menu = [['videos', 'Videos'], ['mitologias', 'Mitologías'], ['dioses', 'Dioses'], ['relatos', 'Relatos'], ['historia', 'Historia'], ['comparar', 'Comparar'], ['curiosidades', 'Curiosidades'], ['runas', 'Runas'], ['juego', 'Juego']];
+const menu = [['mitologias', 'Mitologías'], ['dioses', 'Dioses'], ['relatos', 'Relatos'], ['historia', 'Historia'], ['ruinas', 'Ruinas'], ['comparar', 'Comparar'], ['curiosidades', 'Curiosidades'], ['runas', 'Runas'], ['videos', 'Videos'], ['juego', 'Juego']];
 const vista = (id, html, activa) => `<div class="vista${activa ? ' activa' : ''}" id="v-${id}" data-v="${id}">${html}</div>`;
 const simple = fs.readFileSync(raiz + 'sitio/img/serpiente-simple.svg', 'utf8').replace(/<\?xml[^>]*>/, '').replace('<svg', '<svg aria-hidden="true" focusable="false"');
 const grande = fs.readFileSync(raiz + 'sitio/img/serpiente.svg', 'utf8').replace(/<\?xml[^>]*>/, '').replace('<svg', '<svg role="img" aria-label="Serpiente en forma de infinito con «mitología infinita» en runas"');
@@ -265,14 +265,14 @@ const html = `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mitología Infinita</title>
-<meta name="claude:search" content="Sitio de Mitología Infinita, canal de mitología en español: videos con filtros, diez mitologías (nórdica, griega, egipcia, celta, mesopotámica, china, japonesa, mexica, maya e inca), ${dioses.length} dioses y criaturas, ${relatos.length} relatos, historia real con línea de tiempo, comparador, curiosidades, cine contra mito, tu nombre en runas y Desafío de los Dioses, el juego para Android.">
-<meta name="description" content="Videos, relatos, historia y curiosidades de diez mitologías.">
+<meta name="claude:search" content="Sitio de Mitología Infinita, canal de mitología en español: videos con filtros, diez mitologías (nórdica, griega, egipcia, celta, mesopotámica, china, japonesa, mexica, maya e inca), ${dioses.length} dioses y criaturas, ${relatos.length} relatos, historia real con línea de tiempo, lugares abandonados con fotos antiguas, comparador, curiosidades, cine contra mito, tu nombre en runas y Desafío de los Dioses, el juego para Android.">
+<meta name="description" content="Historia, relatos, ruinas y curiosidades de diez mitologías.">
 <link rel="canonical" href="https://mitologiainfinita.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_LA">
 <meta property="og:url" content="https://mitologiainfinita.github.io/">
 <meta property="og:title" content="Mitología Infinita">
-<meta property="og:description" content="Videos, relatos, historia y curiosidades de diez mitologías.">
+<meta property="og:description" content="Historia, relatos, ruinas y curiosidades de diez mitologías.">
 <meta property="og:image" content="https://mitologiainfinita.github.io/img/vista-previa.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -299,6 +299,7 @@ ${vista('relatos', vRelatos)}
 ${relatos.map((r, i) => vista('relato-' + r.id, vRelato(r, i))).join('\n')}
 ${vista('historia', vHistoria)}
 ${historias.map((h, i) => vista('historia-' + h.id, vRelato(h, i, historias, 'historia'))).join('\n')}
+${vista('ruinas', vRuinas)}
 ${vista('curiosidades', vCuriosidades)}
 ${vista('runas', vRunas)}
 ${vista('juego', vJuego)}
@@ -317,7 +318,7 @@ const med = (n) => (n ? medida(n) : null);
 fs.writeFileSync(raiz + 'sitio/js/datos.js', `// Generado por construir.mjs\nwindow.MI = ${JSON.stringify({
   estreno, semana,
   culturas: Object.fromEntries(culturas.map((c) => [c.id, c.nombre])),
-  dioses: dioses.map((d) => ({ n: d.n, c: d.c, t: d.t, p: d.p, img: d.img, m: med(d.img), k: d.img ? (LAMINAS.has(d.img) ? 'lam' : d.tinta ? 'tin' : 'fig') : undefined, f: d.f, o: FOCO[d.img], v: d.v })),
+  dioses: dioses.map((d) => ({ n: d.n, c: d.c, t: d.t, p: d.p, img: d.img, m: med(d.img), k: d.img ? (LAMINAS.has(d.img) ? 'lam' : d.tinta ? 'tin' : 'fig') : undefined, f: d.f, o: FOCO[d.img] })),
   ancho: Object.fromEntries(Object.entries(anchos).filter(([k]) => k.codePointAt(0) >= 0x16a0 && k.codePointAt(0) <= 0x16ff)),
 }, null, 1)};\n`);
 const usados = new Set([...html.matchAll(/img\/([\w-]+)\.(webp|svg)/g)].map((m) => m[1] + '.' + m[2]).concat(dioses.filter((d) => d.img).map((d) => d.img + '.webp'), ['friso.svg']));

@@ -26,6 +26,12 @@ export const fuentes = [
 ];
 // Datos sueltos (fechas, lugares, costumbres) y dónde se pueden comprobar
 export const datos = [
+ ['El templo de Raqchi','https://en.wikipedia.org/wiki/Raqch%27i'],
+ ['El Buda de Kamakura','https://kotoku-in.jp/en/about.html'],
+ ['Vilcabamba, la última capital inca','https://en.wikipedia.org/wiki/Vilcabamba,_Peru'],
+ ['Las excavaciones de Delfos','https://www.nationalgeographic.com/history/history-magazine/article/ancient-greece-ruins-of-delphi'],
+ ['Xochicalco','https://www.worldhistory.org/Xochicalco/'],
+ ['Chengde','https://openarchive.icomos.org/id/eprint/60/1/77-fyVx-142.pdf'],
  ['El tesoro de Troya','https://www.smb.museum/en/whats-new/detail/150-years-since-heinrich-schliemann-uncovered-the-treasure-of-priamos-in-troy/'],
  ['El libro de la Edda vuelve a Islandia','https://nors.ku.dk/english/research/collections/arnamagnaean_collection/transfer_iceland/'],
  ['La hoguera de Maní','https://www.mexicodesconocido.com.mx/el-fraile-que-quemo-los-ultimos-codices-mayas.html'],
