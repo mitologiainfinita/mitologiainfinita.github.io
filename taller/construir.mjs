@@ -146,7 +146,7 @@ ${friso()}
 <section class="series"><div class="ancho"><h2>${bloque(['Historias largas', 'en capítulos cortos'])}</h2></div>
 ${series.map((s) => `<div class="serie c-${s.c}"><h3>${esc(s.nombre)}</h3><ol>${s.caps.map(([id, t]) => `<li><a href="${yt(id)}" ${fuera}><span>${esc(t)}</span></a></li>`).join('')}</ol></div>`).join('')}</section>
 
-<section class="juego-t"><div class="ancho jt-g"><div>${'<h2>' + bloque(['El juego'], { max: 1 }) + '</h2>'}<p class="grande">Mitología Infinita también es un juego. Ya está hecho. Próximamente en Android.</p><p class="tablas">${tabla('#juego', 'Ver más')}</p></div>${img('tezcatlipoca', 'Tezcatlipoca, el dios del espejo humeante')}</div></section>
+<section class="juego-t"><div class="ancho jt-g"><div>${'<h2>' + bloque(['El juego'], { max: 1 }) + '</h2>'}<p class="grande">Desafío de los Dioses: mitos griegos con preguntas, cartas, objetos escondidos y 51 relatos. Próximamente en Android.</p><p class="tablas">${tabla('#juego', 'Ver más')}</p></div>${img('atenea', 'Atenea con una lechuza en la mano')}</div></section>
 `;
 
 // ================= VIDEOS
@@ -229,8 +229,16 @@ const vRunas = `<section class="runas"><div class="ancho ru-g"><div><h1>${bloque
 // ================= TRIVIA, JUEGO, CRÉDITOS
 const vTrivia = `<section class="triv"><div class="ancho tv-g"><div id="tr"><h1>${bloque(['¿Cuánto sabes?'])}</h1></div>
 <figure class="tv-o">${img('odin', '')}<figcaption>Odín se jugó la cabeza en un duelo de preguntas contra el gigante Vafthrudnir. Ganó porque la última solo la podía contestar él.</figcaption></figure></div></section>`;
-const vJuego = `<section class="juego"><div class="ancho ju-g"><div><h1>${bloque(['El juego', 'de Mitología', 'Infinita'])}</h1><p class="grande">Ya está terminado. Próximamente en Android.</p><p>Cuando salga se avisa en el canal. Mientras tanto, aquí puedes entrenar.</p>
-<p class="tablas">${tabla(canal.youtube, 'Enterarme en YouTube', '', true)}${tabla('#trivia', 'Jugar la trivia', 'cal')}</p></div>${img('skrymir', 'Un gigante sonríe mientras mira pasar a dos viajeros diminutos', 'tin')}</div></section>`;
+const modos = [
+  ['ocre', 'Preguntas', 'Respondes sobre cada personaje, y las vidas se acaban.', ['m-artemisa']],
+  ['turq', 'Cartas', 'Un juego de memoria: volteas las cartas y buscas las parejas.', ['m-persefone', 'm-persefone']],
+  ['rojo', 'La Forja de Hefesto', 'Hay reliquias escondidas en cada escena. Tienes que encontrarlas.', ['m-hefesto']],
+  ['azul', 'Relatos', 'Son 51 mitos contados con imágenes y narración.', ['quimera']],
+  ['verde', 'Árbol', 'Tu colección de personajes, y quién es pariente de quién.', ['atenea']],
+];
+const vJuego = `<section class="juego"><div class="ancho ju-g"><div><h1>${bloque(['Desafío', 'de los Dioses'])}</h1><p class="grande">El juego de Mitología Infinita, para descubrir los mitos griegos con preguntas, cartas, objetos escondidos e historias.</p><p>Ya está terminado. Próximamente en Android, en español, inglés y portugués.</p>
+<p class="tablas">${tabla(canal.youtube, 'Enterarme en YouTube', '', true)}${tabla('#trivia', 'Jugar la trivia', 'cal')}</p></div>${img('pegaso', 'Belerofonte vuela montado en Pegaso', 'ju-p', true)}</div></section>
+<section class="modos"><h2 class="ancho">Cinco formas de jugar</h2>${modos.map(([c, t, p, im]) => `<div class="modo mo-${c}"><div class="ancho mo-g"><div><h3>${esc(t)}</h3><p>${esc(p)}</p></div><div class="mo-i">${im.map((n) => img(n, '')).join('')}</div></div></div>`).join('')}<p class="ancho grande mo-f">Mientras juegas vas desbloqueando relatos y personajes.</p></section>`;
 const vCreditos = `<section class="cred cal-f"><div class="ancho"><h1>${bloque(['Quién hizo qué'])}</h1><p class="grande">Las ilustraciones son obras reales, casi todas de hace más de cien años y libres de derechos. Las recortamos y les pusimos color de fondo.</p>
 <dl>${arte.map(([a, t]) => `<div><dt>${esc(a)}</dt><dd>${md(t)}</dd></div>`).join('')}<div><dt>Museo Metropolitano, Nueva York</dt><dd>${museo.map(([t, id]) => `<a href="${met(id)}" ${fuera}>${esc(t)}</a>`).join('. ')}. Fotos de dominio público (CC0).</dd></div>
 <div><dt>Letras y adornos</dt><dd>La letra de los títulos, la serpiente y la trenza se dibujaron para esta página, a partir de las runas y la talla en madera vikinga. El texto está en Piazzolla, de Juan Pablo del Peral.</dd></div>
@@ -249,7 +257,7 @@ const html = `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mitología Infinita</title>
-<meta name="claude:search" content="Sitio de Mitología Infinita, canal de mitología en español: videos con filtros, diez mitologías (nórdica, griega, egipcia, celta, mesopotámica, china, japonesa, mexica, maya e inca), ${dioses.length} dioses y criaturas, diez relatos, comparador, curiosidades, cine contra mito, tu nombre en runas, trivia y el juego que viene.">
+<meta name="claude:search" content="Sitio de Mitología Infinita, canal de mitología en español: videos con filtros, diez mitologías (nórdica, griega, egipcia, celta, mesopotámica, china, japonesa, mexica, maya e inca), ${dioses.length} dioses y criaturas, diez relatos, comparador, curiosidades, cine contra mito, tu nombre en runas, trivia y Desafío de los Dioses, el juego que viene.">
 <meta name="description" content="Videos, relatos y curiosidades de diez mitologías.">
 <link rel="canonical" href="https://mitologiainfinita.github.io/">
 <meta property="og:type" content="website">
