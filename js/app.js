@@ -13,7 +13,7 @@ const panel = $('#panel'), abrir = $('.abrir');
 function menu(si) { panel.hidden = !si; abrir.setAttribute('aria-expanded', si); abrir.textContent = si ? 'Cerrar' : 'Menú'; document.documentElement.style.overflow = si ? 'hidden' : ''; }
 abrir.addEventListener('click', () => menu(panel.hidden));
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) { menu(false); abrir.focus(); } });
-const madre = (v) => (v.startsWith('relato-') ? 'relatos' : MI.culturas[v] ? 'mitologias' : v);
+const madre = (v) => (v.startsWith('relato-') ? 'relatos' : v.startsWith('historia-') ? 'historia' : MI.culturas[v] ? 'mitologias' : v);
 function ir(v, inicio) {
   if (!vistas[v]) v = 'inicio';
   const cambia = v !== actual;
@@ -178,70 +178,15 @@ const rtN = $('#rt-n');
 rtN.addEventListener('input', () => { $('#rt-runas').textContent = runas(rtN.value, JOV) || 'ᛚᚢᛋᛁᛅ'; });
 $('#rt-f').addEventListener('submit', (e) => { e.preventDefault(); nombre = rtN.value; inN.value = nombre; talla(); porClic = true; if (location.hash === '#runas') ir('runas'); else location.hash = 'runas'; });
 
-// ---------- trivia
-const mezcla = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const orden = (i) => mezcla(MI.trivia[i].o.map((_, k) => k));
-const opciones = (x, h) => {
-  const q = MI.trivia[x.i];
-  return `<${h} class="tr-q" tabindex="-1">${esc(q.q)}</${h}><div class="tr-o">${x.o.map((k) => `<button type="button" data-k="${k}">${esc(q.o[k])}</button>`).join('')}</div><div class="tr-p" aria-live="polite"></div>`;
-};
-function marca(caja, x, k, sigue) {
-  const q = MI.trivia[x.i];
-  x.e = k;
-  $$('.tr-o button', caja).forEach((b) => { const j = +b.dataset.k; b.setAttribute('aria-disabled', 'true'); if (j === q.r) b.classList.add('bien'); else if (j === k) b.classList.add('mal'); });
-  $('.tr-p', caja).innerHTML = `<p><b>${k === q.r ? 'Bien.' : 'No. Era: ' + esc(q.o[q.r]) + '.'}</b> ${md(q.p)}</p><p class="tablas">${sigue}</p>`;
-}
-const tr = $('#tr');
-let ronda = null;
-function nueva(foco) {
-  const antes = ronda ? ronda.p.map((x) => x.i) : [];
-  ronda = { p: mezcla(MI.trivia.map((_, i) => i).filter((i) => !antes.includes(i) && i !== hoyP?.i)).slice(0, 6).map((i) => ({ i, o: orden(i), e: null })), n: 0 };
-  pregunta(foco);
-}
-const boton = () => `<button type="button" class="tabla" id="tr-sig">${ronda.n === ronda.p.length - 1 ? 'Ver el resultado' : 'Siguiente'}</button>`;
-function pregunta(foco) {
-  const { p, n } = ronda;
-  if (n >= p.length) cierre();
-  else {
-    tr.innerHTML = `<p class="tr-n">Pregunta ${n + 1} de ${p.length}</p>` + opciones(p[n], 'h1');
-    if (p[n].e !== null) marca(tr, p[n], p[n].e, boton());
-  }
-  if (foco) { $('.tr-q', tr).focus({ preventScroll: true }); window.scrollTo(0, 0); }
-}
-function cierre() {
-  const n = ronda.p.filter((x) => x.e === MI.trivia[x.i].r).length;
-  const t = n === 6 ? 'Todas. Odín te cambia el otro ojo por tu memoria.' : n >= 4 ? 'Te dejarían entrar en Tara sin preguntar qué sabes hacer.' : n >= 2 ? 'Como Izanagi: ibas bien hasta que miraste.' : 'Peor le fue a Tyr con el lobo.';
-  tr.innerHTML = `<h1 class="tr-q" tabindex="-1">${n} de ${ronda.p.length}</h1><p class="grande">${t}</p><p class="tablas"><button type="button" class="tabla" id="tr-ya">Otras seis</button><a class="tabla cal" href="#relatos">Leer un relato</a></p>`;
-}
-tr.addEventListener('click', (e) => {
-  const b = e.target.closest('button');
-  if (!b) return;
-  if (b.id === 'tr-ya') nueva(true);
-  else if (b.id === 'tr-sig') { ronda.n++; pregunta(true); }
-  else if (b.dataset.k !== undefined && ronda.p[ronda.n].e === null) marca(tr, ronda.p[ronda.n], +b.dataset.k, boton());
-});
-
-// ---------- la pregunta de hoy, en la portada: cambia cada día
-const paso = $('#paso'), aTrivia = '<a class="tabla" href="#trivia">Seis preguntas más</a>';
-let hoyP = null;
-function deHoy(x) {
-  const h = new Date(), dia = Math.floor(Date.UTC(h.getFullYear(), h.getMonth(), h.getDate()) / 864e5) % MI.trivia.length;
-  hoyP = x && x.i === dia ? x : { i: dia, o: orden(dia), e: null };
-  paso.innerHTML = opciones(hoyP, 'h2');
-  if (hoyP.e !== null) marca(paso, hoyP, hoyP.e, aTrivia);
-}
-paso.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && hoyP.e === null) marca(paso, hoyP, +b.dataset.k, aTrivia); });
-
 // ---------- arranque, y memoria para cuando la página se actualiza sola
-const estado = () => ({ v: actual, y: window.scrollY, filtro, tema, preg, alfa, nombre, ronda, hoyP });
+const estado = () => ({ v: actual, y: window.scrollY, filtro, tema, preg, alfa, nombre });
 function empieza(e = {}) {
   e = e || {};
   if (e.filtro) { Object.assign(filtro, e.filtro); $('#v-busca').value = filtro.q; }
   if (typeof e.tema === 'string') tema = e.tema;
   if (e.alfa) alfa = e.alfa;
   if (e.nombre) { nombre = e.nombre; inN.value = nombre; }
-  filma(); muro(); compara(e.preg || preg); talla(); deHoy(e.hoyP);
-  if (e.ronda && e.ronda.p.every((x) => MI.trivia[x.i])) { ronda = e.ronda; pregunta(false); } else nueva(false);
+  filma(); muro(); compara(e.preg || preg); talla();
   ir(location.hash.slice(1) || e.v || 'inicio', true);
   if (e.y) requestAnimationFrame(() => window.scrollTo(0, e.y));
 }

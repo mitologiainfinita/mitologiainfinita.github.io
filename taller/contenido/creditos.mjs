@@ -22,10 +22,18 @@ export const museo = [
  ['Isis en la tumba de Nefertari, copia de Charles K. Wilkinson',557811],['Isis con Horus, fayenza',548310],['Osiris, bronce',545802],['Ra, fayenza',551042],['Horus halcón',544887],['Gata de bronce',544118],['Perseo con la cabeza de Medusa, de Antonio Canova',204758],['Atenea suelta a su búho, bronce',254648],['León de Babilonia',322585],['Lamassu de Nimrud',322609],['Genio con cabeza de águila',322614],['Vaso con Chaac en el inframundo',662967],['Chalchiuhtlicue',307651],['Llama en miniatura',309960],['Túnica de Chuquibamba',308120],['Kero, vaso inca de madera',317791],['Mano con vaso, inca',313289],['Cuenco doble para ofrendas, inca',313341],
 ];
 export const fuentes = [
- 'Edda poética y Edda en prosa, de Snorri Sturluson','Saga de los volsungos','Teogonía, de Hesíodo','Himno homérico a Deméter','Metamorfosis, de Ovidio','Isis y Osiris, de Plutarco','Historia, de Heródoto','Libro de los muertos','La segunda batalla de Mag Tuired','The High Deeds of Finn, de T. W. Rolleston','Enuma Elish','Epopeya de Gilgamesh','El descenso de Inanna','Libro de los montes y los mares','Huainanzi','Viaje al Oeste','Kojiki y Nihon shoki','Códice Florentino','Leyenda de los Soles','Popol Vuh','Comentarios reales, del Inca Garcilaso','Manuscrito de Huarochirí',
+ 'Edda poética y Edda en prosa, de Snorri Sturluson','Saga de los volsungos','Teogonía, de Hesíodo','Himno homérico a Deméter','Metamorfosis, de Ovidio','Isis y Osiris, de Plutarco','Historia, de Heródoto','Libro de los muertos','La segunda batalla de Mag Tuired','The High Deeds of Finn, de T. W. Rolleston','Enuma Elish','Epopeya de Gilgamesh','El descenso de Inanna','Libro de los montes y los mares','Huainanzi','Viaje al Oeste','Kojiki y Nihon shoki','Códice Florentino','Leyenda de los Soles','Popol Vuh','Libro de la vaca celeste','La muerte de los hijos de Lir','Anales, de Tácito','Relación de las cosas de Yucatán, de Diego de Landa','Comentarios reales, del Inca Garcilaso','Manuscrito de Huarochirí',
 ];
 // Datos sueltos (fechas, lugares, costumbres) y dónde se pueden comprobar
 export const datos = [
+ ['El tesoro de Troya','https://www.smb.museum/en/whats-new/detail/150-years-since-heinrich-schliemann-uncovered-the-treasure-of-priamos-in-troy/'],
+ ['El libro de la Edda vuelve a Islandia','https://nors.ku.dk/english/research/collections/arnamagnaean_collection/transfer_iceland/'],
+ ['La hoguera de Maní','https://www.mexicodesconocido.com.mx/el-fraile-que-quemo-los-ultimos-codices-mayas.html'],
+ ['La Piedra del Sol','https://www.inah.gob.mx/images/boletines/2024/641/Boletin%20641.pdf'],
+ ['Los huesos oraculares','https://www.nms.ac.uk/oraclebones'],
+ ['La biblioteca de Asurbanipal','https://www.britishmuseum.org/research/research_projects/ashurbanipal_library_phase_1.aspx'],
+ ['Los barcos de Kublai Khan','https://archaeology.org/news/2015/07/03/second-kamikaze-shipwreck-discovered/'],
+ ['Los quipus','https://artsandculture.google.com/story/9AXRnol-w-3crQ'],
  ['Newgrange y su sorteo','https://www.gov.ie/newgrange'],
  ['El último jeroglífico','https://www.guinnessworldrecords.com/world-records/89545-last-hieroglyph'],
  ['Coyolxauhqui','https://inah.gob.mx/images/boletines/2024/84/Boletin%2084.pdf'],
