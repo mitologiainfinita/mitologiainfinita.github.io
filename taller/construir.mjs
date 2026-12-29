@@ -230,16 +230,16 @@ const vRunas = `<section class="runas"><div class="ancho ru-g"><div><h1>${bloque
 const vTrivia = `<section class="triv"><div class="ancho tv-g"><div id="tr"><h1>${bloque(['¿Cuánto sabes?'])}</h1></div>
 <figure class="tv-o">${img('odin', '')}<figcaption>Odín se jugó la cabeza en un duelo de preguntas contra el gigante Vafthrudnir. Ganó porque la última solo la podía contestar él.</figcaption></figure></div></section>`;
 const modos = [
-  ['ocre', 'Preguntas', 'Respondes sobre cada personaje, y las vidas se acaban.', ['m-artemisa']],
+  ['ocre', 'Preguntas', 'Respondes sobre cada personaje, y las vidas se acaban.', ['juego-atenea']],
   ['turq', 'Cartas', 'Un juego de memoria: volteas las cartas y buscas las parejas.', ['m-persefone', 'm-persefone']],
   ['rojo', 'La Forja de Hefesto', 'Hay reliquias escondidas en cada escena. Tienes que encontrarlas.', ['m-hefesto']],
   ['azul', 'Relatos', 'Son 51 mitos contados con imágenes y narración.', ['quimera']],
   ['verde', 'Árbol', 'Tu colección de personajes, y quién es pariente de quién.', ['atenea']],
 ];
 const vJuego = `<section class="juego"><div class="ancho ju-g"><div><h1>${bloque(['Desafío', 'de los Dioses'])}</h1><p class="grande">El juego de Mitología Infinita, para descubrir los mitos griegos con preguntas, cartas, objetos escondidos e historias.</p><p>Ya está terminado. Próximamente en Android, en español, inglés y portugués.</p>
-<p class="tablas">${tabla(canal.youtube, 'Enterarme en YouTube', '', true)}${tabla('#trivia', 'Jugar la trivia', 'cal')}</p></div>${img('pegaso', 'Belerofonte vuela montado en Pegaso', 'ju-p', true)}</div></section>
-<section class="modos"><h2 class="ancho">Cinco formas de jugar</h2>${modos.map(([c, t, p, im]) => `<div class="modo mo-${c}"><div class="ancho mo-g"><div><h3>${esc(t)}</h3><p>${esc(p)}</p></div><div class="mo-i">${im.map((n) => img(n, '')).join('')}</div></div></div>`).join('')}<p class="ancho grande mo-f">Mientras juegas vas desbloqueando relatos y personajes.</p></section>`;
-const vCreditos = `<section class="cred cal-f"><div class="ancho"><h1>${bloque(['Quién hizo qué'])}</h1><p class="grande">Las ilustraciones son obras reales, casi todas de hace más de cien años y libres de derechos. Las recortamos y les pusimos color de fondo.</p>
+<p class="tablas">${tabla(canal.youtube, 'Enterarme en YouTube', '', true)}${tabla('#trivia', 'Jugar la trivia', 'cal')}</p></div><div class="ju-c">${img('juego-menu', 'Menú del juego, con sus cinco modos', '', true)}${img('juego-cartas', 'Tablero de cartas con una pareja descubierta', '', true)}</div></div></section>
+<section class="modos"><h2 class="ancho">Cinco formas de jugar</h2>${modos.map(([c, t, p, im]) => `<div class="modo mo-${c}"><div class="ancho mo-g"><div><h3>${esc(t)}</h3><p>${esc(p)}</p></div><div class="mo-i">${im.map((n) => img(n, '')).join('')}</div></div></div>`).join('')}<div class="ancho mo-f"><div><h3>Un regalo por día</h3><p class="grande">Cada día te dan monedas y una carta distinta para el álbum. Son 50.</p><p class="grande">Mientras juegas vas desbloqueando relatos y personajes.</p></div>${img('juego-regalo', 'Cofre del regalo diario')}</div></section>`;
+const vCreditos = `<section class="cred cal-f"><div class="ancho"><h1>${bloque(['Quién hizo qué'])}</h1><p class="grande">Las ilustraciones son obras reales, casi todas de hace más de cien años y libres de derechos. Las recortamos y les pusimos color de fondo. Las capturas del juego son de Desafío de los Dioses.</p>
 <dl>${arte.map(([a, t]) => `<div><dt>${esc(a)}</dt><dd>${md(t)}</dd></div>`).join('')}<div><dt>Museo Metropolitano, Nueva York</dt><dd>${museo.map(([t, id]) => `<a href="${met(id)}" ${fuera}>${esc(t)}</a>`).join('. ')}. Fotos de dominio público (CC0).</dd></div>
 <div><dt>Letras y adornos</dt><dd>La letra de los títulos, la serpiente y la trenza se dibujaron para esta página, a partir de las runas y la talla en madera vikinga. El texto está en Piazzolla, de Juan Pablo del Peral.</dd></div>
 <div><dt>Las historias</dt><dd>${fuentes.map(md).join('. ')}.</dd></div>

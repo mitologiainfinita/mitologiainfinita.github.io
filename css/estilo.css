@@ -254,7 +254,7 @@ main:focus{outline:0}
 .ju-g{display:grid;gap:36px;align-items:center} .juego h1{max-width:620px;margin-bottom:26px} .juego p+p{margin-top:.8em} .juego .tabla{background:var(--brea);color:var(--cal)} .juego .tabla:focus-visible{outline-color:var(--cal)}
 .juego img{width:min(100%,520px);justify-self:center}
 @media (min-width:960px){.ju-g{grid-template-columns:minmax(0,1fr) minmax(0,42%)}}
-.juego .ju-p{width:min(100%,400px)}
+.ju-c{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start} .juego .ju-c img{width:100%} .ju-c img+img{margin-top:44px}
 .modos{background:var(--brea);color:var(--cal)} .modos h2{padding-block:clamp(44px,6vw,80px) 28px;font-size:clamp(2.6rem,7vw,5rem);line-height:.92}
 .modo{overflow:hidden} .mo-g{display:grid;grid-template-columns:minmax(0,1fr) 36%;gap:18px;align-items:center;min-height:200px} .mo-g>:first-child{padding:30px 0}
 .modo h3{font-size:clamp(2rem,5.4vw,4rem);line-height:.92;margin-bottom:10px} .modo p{max-width:26em;font-size:1.2rem}
@@ -262,7 +262,9 @@ main:focus{outline:0}
 .mo-i img+img{transform:translate(-14%,-34%) rotate(14deg)} .mo-i img:first-child:not(:only-child){transform:translate(-86%,-64%) rotate(-9deg)}
 .mo-ocre{background:var(--ocre);color:var(--brea)} .mo-turq{background:var(--turq);color:var(--brea)} .mo-rojo{background:var(--rojo)} .mo-azul{background:var(--azul)} .mo-verde{background:var(--verde)}
 .mo-azul .mo-i img{height:112%} .mo-verde .mo-i img{height:auto;width:78%;top:14px;transform:translate(-50%,0)}
-.mo-f{padding-block:36px 56px}
+.modo.mo-ocre .mo-i img:only-child{top:0;height:100%;width:100%;object-fit:cover;object-position:46% 20%;transform:translate(-50%,0)}
+.mo-f{display:grid;gap:30px;padding-block:clamp(44px,6vw,80px)} .mo-f h3{font-size:clamp(2.2rem,5.4vw,4rem);line-height:.92;margin-bottom:14px} .mo-f p+p{margin-top:.7em} .mo-f img{width:min(100%,330px);justify-self:center}
+@media (min-width:860px){.mo-f{grid-template-columns:minmax(0,1fr) 36%;align-items:center}}
 @media (max-width:619px){.mo-i img:not(:only-child){height:54%}.mo-i img:only-child{height:auto;width:100%}.mo-azul .mo-i img:only-child{width:112%}}
 @media (min-width:860px){.mo-g{min-height:290px}}
 
